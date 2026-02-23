@@ -1,0 +1,13 @@
+name: snowflake-iot-env
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - snowflake-connector-python==3.17.4
+      - snowflake-snowpark-python==1.45.0
+      - snowflake-ml-python==1.27.0
+      - dbt-snowflake==1.10.5
+      - python-dotenv==1.2.1
