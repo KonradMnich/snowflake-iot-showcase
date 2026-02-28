@@ -11,3 +11,4 @@ dependencies:
       - snowflake-ml-python==1.27.0
       - dbt-snowflake==1.10.5
       - python-dotenv==1.2.1
+      - pandas==2.3.3
