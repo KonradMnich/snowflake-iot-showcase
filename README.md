@@ -21,15 +21,18 @@ This project demonstrates an **end-to-end IoT data engineering pipeline** levera
 * Implemented a hierarchical **Role-Based Access Control** (RBAC) model.
 * Strict separation between **Functional Roles** (Loader, Transformer, Analyst) and **Service Accounts** (Machine vs. Human users).
 
-### Milestone 2: Automated Ingestion Pipeline❌
+### Milestone 2: Automated Ingestion Pipeline✅
 * Configuration of **Snowflake Internal Stages** for secure file landing.
 * **Snowpipe** implementation for near real-time automated JSON processing.
-* Python-based **Edge Simulator** providing realistic, non-linear sensor telemetry via Snowflake PUT commands and Pipe Refresh.
+* Python-based **Edge Simulator** providing realistic, sensor telemetry via Snowflake PUT commands and Pipe Refresh.
 
-### Milestone 3: Medallion Architecture with dbt❌
+### Milestone 3a: Medallion Architecture❌
 * **Bronze**: Raw JSON ingestion using `VARIANT` data types to handle semi-structured data.
 * **Silver**: Implementation of **Late Binding** transformations, data cleaning, and schema enforcement.
 * **Gold**: Curated business aggregates and analytical views prepared for downstream consumption.
+
+### Milestone 3b: Medallion Architecture with dbt❌
+* Reimplement the transformations from 3a using dbt
 
 ### Milestone 4: Data Quality & Reliability (DataOps)❌
 * Introduction of **dbt Unit Tests** to validate critical transformation logic and edge cases.
