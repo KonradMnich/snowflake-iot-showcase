@@ -23,7 +23,7 @@ if __name__ == '__main__':
                 start=now,
                 freq=pandas.Timedelta(seconds=1 / frequency_hz),
                 periods=periods,
-            ).astype('int64') // int(1e3),
+            ).astype('int64') // int(1e6),
             'value1': numpy.random.random(periods),
             'sensor': sensor,
         })
