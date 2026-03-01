@@ -23,7 +23,7 @@ if __name__ == '__main__':
                 start=now,
                 freq=pandas.Timedelta(seconds=1 / frequency_hz),
                 periods=periods,
-            ).astype('int64') // int(1e3),
+            ).astype('int64') // int(1e6),
             'value1': numpy.random.random(periods),
             'sensor': sensor,
         })
@@ -33,8 +33,8 @@ if __name__ == '__main__':
     dataPath = os.getenv('ONPREM_DATA_PATH')
     shutil.rmtree(dataPath)
     os.makedirs(dataPath)
-    targetPath = os.path.join(dataPath, f'{int(now.timestamp())}.json') 
-    dataDf.to_json(targetPath, orient='records', indent=4)
+    targetPath = os.path.join(dataPath, f'{int(now.timestamp())}.ndjson') 
+    dataDf.to_json(targetPath, orient='records', lines=True)
         
     # Upload data to stage and trigger snowpipe
     ctx = snowflake.connector.connect(
