@@ -33,8 +33,8 @@ if __name__ == '__main__':
     dataPath = os.getenv('ONPREM_DATA_PATH')
     shutil.rmtree(dataPath)
     os.makedirs(dataPath)
-    targetPath = os.path.join(dataPath, f'{int(now.timestamp())}.json') 
-    dataDf.to_json(targetPath, orient='records', indent=4)
+    targetPath = os.path.join(dataPath, f'{int(now.timestamp())}.ndjson') 
+    dataDf.to_json(targetPath, orient='records', lines=True)
         
     # Upload data to stage and trigger snowpipe
     ctx = snowflake.connector.connect(
